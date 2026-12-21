@@ -17,7 +17,7 @@
 #limitations under the License.
 ##########################################################
 
-FROM golang:1.24-alpine3.21 AS gobuilder
+FROM golang:1.26.12-alpine3.25 AS gobuilder
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -40,11 +40,11 @@ RUN go mod download && \
 
 # Build reduced image from base alpine
 
-FROM alpine:3.21
+FROM alpine:3.25
 
 # tc - is needed for traffic control and shaping on the sidecar.  it is part of the iproute2
 
-RUN apk add --no-cache ca-certificates \
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates \
     iproute2
 
 # Copy our static executable.
