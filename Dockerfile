@@ -17,7 +17,7 @@
 #limitations under the License.
 ##########################################################
 
-FROM golang:1.26.12-alpine3.25 AS gobuilder
+FROM --platform=$BUILDPLATFORM golang:1.26.12-alpine3.25 AS gobuilder
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -35,7 +35,7 @@ COPY . .
 # Build the binary.
 
 RUN go mod download && \
-    CGO_ENABLED=1 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -a -o bin/kubeslice-gw-sidecar main.go
+    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -a -o bin/kubeslice-gw-sidecar main.go
 
 
 # Build reduced image from base alpine
